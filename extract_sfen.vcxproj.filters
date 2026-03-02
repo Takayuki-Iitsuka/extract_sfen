@@ -15,8 +15,42 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="extract_sfen.c">
+    <ClCompile Include="clipboard.c">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="random.c">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="sfen.c">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="main.c">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="kif.c">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" />
+    <None Include="..\mate3_5_7_9_11\mate3.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate5.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate7.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate9.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate11.sfen" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="kif.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="clipboard.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="random.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="sfen.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

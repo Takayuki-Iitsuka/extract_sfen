@@ -135,7 +135,25 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="extract_sfen.c" />
+    <ClCompile Include="clipboard.c" />
+    <ClCompile Include="kif.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="random.c" />
+    <ClCompile Include="sfen.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\mate3_5_7_9_11\mate11.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate3.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate5.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate7.sfen" />
+    <None Include="..\mate3_5_7_9_11\mate9.sfen" />
+    <None Include="README.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="clipboard.h" />
+    <ClInclude Include="kif.h" />
+    <ClInclude Include="random.h" />
+    <ClInclude Include="sfen.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
