@@ -38,6 +38,7 @@
     <None Include="..\mate3_5_7_9_11\mate7.sfen" />
     <None Include="..\mate3_5_7_9_11\mate9.sfen" />
     <None Include="..\mate3_5_7_9_11\mate11.sfen" />
+    <None Include=".gitignore" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="kif.h">
