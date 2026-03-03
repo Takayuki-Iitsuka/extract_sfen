@@ -1,9 +1,6 @@
 <Solution>
   <Configurations>
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
-  <Project Path="extract_sfen.vcxproj" Id="366e2053-9c22-4596-ab6b-6c5cfc28cddf">
-    <Build Solution="*|x86" Project="false" />
-  </Project>
+  <Project Path="extract_sfen.vcxproj" Id="366e2053-9c22-4596-ab6b-6c5cfc28cddf" />
 </Solution>

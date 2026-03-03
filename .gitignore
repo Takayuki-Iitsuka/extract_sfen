@@ -9,6 +9,14 @@ mate5/
 mate7/
 mate9/
 mate11/
+mate3_5_7_9_11/
+
+# Large local dataset files (do not upload to GitHub)
+mate3.sfen
+mate5.sfen
+mate7.sfen
+mate9.sfen
+mate11.sfen
 
 # User-specific files
 *.rsuser

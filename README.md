@@ -1,8 +1,18 @@
-# extract_sfen
+﻿# extract_sfen
 
 詰将棋ファイルからランダムにSFEN（将棋盤面表記）を抽出し、クリップボードにコピーするWindows用コマンドラインツールです。
 
+A Windows command-line tool that randomly extracts SFEN (shogi position notation) from tsume-shogi files and copies it to the clipboard.
+
+## 👤 作成者情報 / Author Information
+
+- 所属 / Affiliation: 國學院大學 将棋部 (Kokugakuin University Shogi Club)
+- 氏名 / Author: 飯塚 祐太 (Yuta Iitsuka)
+- 作成日 / Created on: 本日 (2026-03-03)
+
 **やねうら王**氏が公開している詰将棋データセットを活用し、**ShogiHome**などのGUIで手軽に詰将棋トレーニングを行うために設計されています。
+
+Designed for easy tsume-shogi training with GUI tools such as **ShogiHome**, using the dataset published by **YaneuraOu**.
 
 ## 🎯 主な機能
 
@@ -33,6 +43,17 @@
 - **データソース**: [やねうら王 2020/12/25 記事「クリスマスプレゼントに詰将棋500万問を謹呈」](https://yaneuraou.yaneu.com/2020/12/25/christmas-present/)
 - **ファイル形式**: SFEN形式（1行につき1局面）
 - **含まれるデータ**: 3手詰、5手詰、7手詰、9手詰、11手詰のデータセット（合計約500万問）
+
+### 各ファイルの棋譜数
+
+| ファイル名 | 棋譜数 |
+|-----------|--------|
+| `mate3.sfen` | 998,404 |
+| `mate5.sfen` | 998,824 |
+| `mate7.sfen` | 999,071 |
+| `mate9.sfen` | 999,672 |
+| `mate11.sfen` | 999,998 |
+| **合計** | **4,995,969** |
 
 ## 🌐 ShogiHomeについて
 
@@ -106,7 +127,8 @@ KIF形式は、将棋の局面と棋譜をテキストで表現する形式で�
 
 ## 💻 動作環境
 
-- **OS**: Windows（Windows CryptoAPI使用）
+- **OS**: Windows 10/11（64ビット版）
+- **アーキテクチャ**: x64
 - **コンパイラ**: Visual Studio 2019以降、またはMinGW（GCC）
 - **推奨GUI**: [ShogiHome](https://sunfish-shogi.github.io/shogihome/)
 
@@ -401,6 +423,7 @@ echo 完了！
 - **ShogiHome GitHub**: https://github.com/sunfish-shogi/shogihome
 - **ShogiHome Wiki**: https://github.com/sunfish-shogi/shogihome/wiki
 - **詰将棋データセット配布元（やねうら王）**: https://yaneuraou.yaneu.com/
+- **やねうら王公式からクリスマスプレゼントに詰将棋500万問を謹呈 **:　https://yaneuraou.yaneu.com/2020/12/25/christmas-present/
 - **SFEN形式の詳細**: http://shogidokoro2.stars.ne.jp/usi.html#fen
 - **USIプロトコル**: http://shogidokoro2.stars.ne.jp/usi.html
 
@@ -413,11 +436,3 @@ echo 完了！
 ## 📌 バージョン
 
 現在のバージョン: **1.0.0**
-
-## 👤 作成者
-
-Takayuki Iitsuka
-
-## 🔗 リポジトリ
-
-https://github.com/Takayuki-Iitsuka/extract_sfen

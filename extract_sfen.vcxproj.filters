@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="詰将棋ファイル">
+      <UniqueIdentifier>{a11072dd-8f55-4f23-a56a-b4c43055f4f1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="clipboard.c">
@@ -30,15 +33,29 @@
     <ClCompile Include="kif.c">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
+    <ClCompile Include="help.c">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="README.md" />
-    <None Include="..\mate3_5_7_9_11\mate3.sfen" />
-    <None Include="..\mate3_5_7_9_11\mate5.sfen" />
-    <None Include="..\mate3_5_7_9_11\mate7.sfen" />
-    <None Include="..\mate3_5_7_9_11\mate9.sfen" />
-    <None Include="..\mate3_5_7_9_11\mate11.sfen" />
     <None Include=".gitignore" />
+    <None Include="mate3_5_7_9_11\mate3.sfen">
+      <Filter>詰将棋ファイル</Filter>
+    </None>
+    <None Include="mate3_5_7_9_11\mate5.sfen">
+      <Filter>詰将棋ファイル</Filter>
+    </None>
+    <None Include="mate3_5_7_9_11\mate7.sfen">
+      <Filter>詰将棋ファイル</Filter>
+    </None>
+    <None Include="mate3_5_7_9_11\mate9.sfen">
+      <Filter>詰将棋ファイル</Filter>
+    </None>
+    <None Include="mate3_5_7_9_11\mate11.sfen">
+      <Filter>詰将棋ファイル</Filter>
+    </None>
+    <None Include="RANDOM_TECHNICAL_DETAILS.md" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="kif.h">
@@ -51,6 +68,9 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="sfen.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="help.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
   </ItemGroup>
