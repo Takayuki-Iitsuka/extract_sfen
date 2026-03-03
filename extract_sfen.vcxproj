@@ -52,6 +52,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -69,6 +70,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
       <LanguageStandard_C>stdc17</LanguageStandard_C>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -80,10 +82,13 @@
     <ClCompile Include="help.c" />
     <ClCompile Include="kif.c" />
     <ClCompile Include="main.c" />
+    <ClCompile Include="output_cleanup.c" />
+    <ClCompile Include="output_save.c" />
     <ClCompile Include="random.c" />
     <ClCompile Include="sfen.c" />
   </ItemGroup>
   <ItemGroup>
+    <None Include=".editorconfig" />
     <None Include=".gitignore" />
     <None Include="mate3_5_7_9_11\mate11.sfen" />
     <None Include="mate3_5_7_9_11\mate3.sfen" />
@@ -97,6 +102,8 @@
     <ClInclude Include="clipboard.h" />
     <ClInclude Include="help.h" />
     <ClInclude Include="kif.h" />
+    <ClInclude Include="output_cleanup.h" />
+    <ClInclude Include="output_save.h" />
     <ClInclude Include="random.h" />
     <ClInclude Include="sfen.h" />
   </ItemGroup>

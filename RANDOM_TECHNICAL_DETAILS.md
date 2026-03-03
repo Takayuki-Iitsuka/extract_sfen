@@ -4,7 +4,7 @@
 
 - 所属 / Affiliation: 國學院大學 将棋部 (Kokugakuin University Shogi Club)
 - 氏名 / Name: 飯塚 祐太 (Yuta Iitsuka)
-- 作成日 / Created on: 本日 (2026-03-03)
+- 作成日 / Created on: 2026-03-03 火曜日
 
 ## 概要
 
@@ -893,4 +893,4 @@ unsigned int result = dis(gen);
 
 **ライセンス / License**
 - 本ドキュメントは CC BY 4.0 ライセンスの下で公開されています。
-- This document is published under the CC BY 4.0 license.
+- This document is published under the CC BY 4.0 license。
