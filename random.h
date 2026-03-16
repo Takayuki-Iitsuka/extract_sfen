@@ -3,7 +3,6 @@
  * 暗号学的に安全な乱数生成モジュール / Cryptographically secure random generation module
  *
  * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
- * 氏名 / Author      : 飯塚 祐太 (Yuta Iitsuka)
  * 作成日 / Created on: 2026-03-03 火曜日
  */
 

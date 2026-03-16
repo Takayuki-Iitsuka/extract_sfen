@@ -86,5 +86,7 @@
     <None Include="mate3_5_7_9_11\mate11.sfen">
       <Filter>詰将棋ファイル</Filter>
     </None>
+    <None Include="指示書.md" />
+    <None Include="簡単な使い方.md" />
   </ItemGroup>
 </Project>

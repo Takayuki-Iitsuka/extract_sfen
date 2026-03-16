@@ -1,4 +1,4 @@
-﻿#ifndef HELP_H
+#ifndef HELP_H
 #define HELP_H
 
 /*
@@ -6,7 +6,6 @@
  * ヘルプ表示モジュール / Help display module
  *
  * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
- * 氏名 / Author      : 飯塚 祐太 (Yuta Iitsuka)
  * 作成日 / Created on: 2026-03-03 火曜日
  */
 

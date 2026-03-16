@@ -97,6 +97,8 @@
     <None Include="mate3_5_7_9_11\mate9.sfen" />
     <None Include="RANDOM_TECHNICAL_DETAILS.md" />
     <None Include="README.md" />
+    <None Include="指示書.md" />
+    <None Include="簡単な使い方.md" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="clipboard.h" />

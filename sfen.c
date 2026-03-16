@@ -3,7 +3,6 @@
  * SFEN処理モジュール / SFEN processing module
  *
  * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
- * 氏名 / Author      : 飯塚 祐太 (Yuta Iitsuka)
  * 作成日 / Created on: 2026-03-03 火曜日
  */
 
