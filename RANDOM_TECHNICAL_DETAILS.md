@@ -1,9 +1,9 @@
 # 乱数生成と抽出処理の技術的詳細
 
-## 作成者情報 / Author Information
+## 作成情報 / Author Information
 
-- 所属 / Affiliation: 國學院大學 将棋部 (Kokugakuin University Shogi Club)
 - 作成日 / Created on: 2026-03-03 火曜日
+- 更新日 / Updated on: 2026-05-29 金曜日
 
 ## 概要
 
@@ -292,5 +292,5 @@ taskkill /F /IM ShogiHome.exe
 
 ## バージョン情報
 
-- ドキュメント対象: `extract_sfen` 現行ソースコード
+- ドキュメント対象: `extract_sfen` version 1.1.0（現行ソースコード）
 - 更新方針: 実装準拠

@@ -2,8 +2,8 @@
  * output_save.h
  * 出力保存・ShogiHome起動モジュール / Output save and ShogiHome launch module
  *
- * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
  * 作成日 / Created on: 2026-03-03 火曜日
+ * 更新日 / Updated on: 2026-05-29 金曜日
  */
 
 #ifndef OUTPUT_SAVE_H

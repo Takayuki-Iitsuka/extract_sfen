@@ -2,8 +2,8 @@
  * sfen.h
  * SFEN処理モジュール / SFEN processing module
  *
- * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
  * 作成日 / Created on: 2026-03-03 火曜日
+ * 更新日 / Updated on: 2026-05-29 金曜日
  */
 
 #ifndef SFEN_H

@@ -1,5 +1,7 @@
 # extract_sfen
 
+最終更新日 / Last updated: 2026-05-29 金曜日
+
 詰将棋データセットの `mate3.sfen` ～ `mate11.sfen` から SFEN を抽出し、クリップボードへコピーしつつ `.sfen` / `.kif` として保存する Windows 用コマンドラインツールです。
 
 ## 概要

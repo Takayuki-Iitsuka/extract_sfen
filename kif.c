@@ -2,8 +2,8 @@
  * kif.c
  * KIFファイル生成モジュール / KIF file generation module
  *
- * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
  * 作成日 / Created on: 2026-03-03 火曜日
+ * 更新日 / Updated on: 2026-05-29 金曜日
  */
 
 //#pragma warning(disable : 4819)

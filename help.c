@@ -2,14 +2,14 @@
  * help.c
  * ヘルプ表示モジュール / Help display module
  *
- * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
  * 作成日 / Created on: 2026-03-03 火曜日
+ * 更新日 / Updated on: 2026-05-29 金曜日
  */
 
 #include "help.h"
 #include <stdio.h>
 
-#define VERSION_STRING "extract_sfen version 1.1.0 / 國學院大學 将棋部"
+#define VERSION_STRING "extract_sfen version 1.1.0"
 
 void show_version(void) {
     printf("%s\n", VERSION_STRING);

@@ -2,8 +2,8 @@
  * SFEN抽出＆クリップボードコピープログラム
  * SFEN extraction and clipboard copy program
  *
- * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
  * 作成日 / Created on: 2026-03-03 火曜日
+ * 更新日 / Updated on: 2026-05-29 金曜日
  *
  * やねうら王公式からクリスマスプレゼントに詰将棋500万問を謹呈
  * 5 million tsume-shogi problems published by YaneuraOu as a Christmas gift
@@ -19,7 +19,7 @@
  *└── extract_sfen/            ← 本ツールフォルダ
  *    ├── bin/
  *    │   └── extract_sfen.exe          (ビルド後の実行ファイル)
- *    ├── mate3/                        (出力フォルダ：-f オプション使用時に自動作成)
+ *    ├── mate3/                        (出力フォルダ：抽出時に自動作成)
  *    ├── mate5/
  *    ├── mate7/
  *    ├── mate9/
@@ -32,10 +32,10 @@
  * Randomly extracts one SFEN line from the specified mate file,
  * normalizes white-to-move positions by board flip, and copies the result to the clipboard.
  *
- *  .\bin\extract_sfen.exe --mate <手数>    // 表示とクリップボードにコピー
- *  .\bin\extract_sfen.exe --mate <手数> -o
- *  .\bin\extract_sfen.exe -r
- *  .\bin\extract_sfen.exe --del
+ *  extract_sfen.exe --mate <3|5|7|9|11> [-number <2-50>] [-rows <行指定>] [-o]
+ *  extract_sfen.exe -r [-number <2-50>] [-o]
+ *  extract_sfen.exe --del
+ *  extract_sfen.exe -v | --help
  */
 
 #include "clipboard.h"
@@ -52,12 +52,73 @@
 #include <windows.h>
 
 // 定数定義
-#define FILENAME_SIZE 256
 #define LINE_BUFFER_SIZE 512
 #define MAX_EXTRACT_COUNT 50
 #define ROWS_ARG_BUFFER_SIZE 1024
 
+static int file_exists_readable(const char *path) {
+    FILE *f = NULL;
+    if (fopen_s(&f, path, "r") == 0 && f) {
+        fclose(f);
+        return 1;
+    }
+    return 0;
+}
+
+// 詰将棋データファイルのパスを解決する。
+// 実行ファイルのあるディレクトリを基準に数階層さかのぼって探し、
+// 見つからなければカレントディレクトリ基準でも探す（後方互換）。
+static int resolve_input_path(const char *mate_num, char *out, size_t out_size) {
+    const char *rel_dirs[] = {
+        "mate3_5_7_9_11",
+        "..\\mate3_5_7_9_11",
+        "..\\..\\mate3_5_7_9_11",
+        "..\\..\\..\\mate3_5_7_9_11",
+        NULL
+    };
+
+    char  exe_dir[MAX_PATH] = { 0 };
+    DWORD len = GetModuleFileNameA(NULL, exe_dir, (DWORD)sizeof(exe_dir));
+    if (len > 0 && len < sizeof(exe_dir)) {
+        char *slash = strrchr(exe_dir, '\\');
+        if (slash) {
+            *slash = '\0';
+        } else {
+            exe_dir[0] = '\0';
+        }
+    } else {
+        exe_dir[0] = '\0';
+    }
+
+    // 実行ファイル基準
+    for (int i = 0; exe_dir[0] != '\0' && rel_dirs[i] != NULL; i++) {
+        if (sprintf_s(out, out_size, "%s\\%s\\mate%s.sfen", exe_dir, rel_dirs[i], mate_num) > 0 &&
+            file_exists_readable(out)) {
+            return 1;
+        }
+    }
+
+    // カレントディレクトリ基準（後方互換）
+    for (int i = 0; rel_dirs[i] != NULL; i++) {
+        if (sprintf_s(out, out_size, "%s\\mate%s.sfen", rel_dirs[i], mate_num) > 0 &&
+            file_exists_readable(out)) {
+            return 1;
+        }
+    }
+
+    return 0;
+}
+
 static int parse_positive_uint(const char *text, unsigned int *value) {
+    // strtoul は先頭の空白・符号（+/-）を受理してしまうため、明示的に拒否する
+    const char *cursor = text;
+    while (*cursor && isspace((unsigned char)*cursor)) {
+        cursor++;
+    }
+    if (*cursor == '+' || *cursor == '-') {
+        return 0;
+    }
+
     char *end_ptr = NULL;
     unsigned long parsed = strtoul(text, &end_ptr, 10);
 
@@ -188,15 +249,6 @@ static int parse_rows_argument(const char *arg,
     return *row_count > 0;
 }
 
-static int contains_row(const unsigned int *rows, int count, unsigned int value) {
-    for (int i = 0; i < count; i++) {
-        if (rows[i] == value) {
-            return 1;
-        }
-    }
-    return 0;
-}
-
 int main(int argc, char *argv[]) {
     char *mate_num = NULL;
     int   launch_shogihome = 0;
@@ -273,17 +325,18 @@ int main(int argc, char *argv[]) {
         return 0;
     }
 
+    // 副作用（手数のランダム選択・メッセージ表示）の前に併用不可を検証する
+    if (random_mode && rows_mode) {
+        fprintf(stderr, "エラー: ランダム指定（-r）のときは行指定（-rows）は使用できません。\n");
+        return 1;
+    }
+
     // -r モード：手数をランダムに選択
     if (random_mode) {
         const char *valid_mates[] = { "3", "5", "7", "9", "11" };
         int         selected_index = rand32_safe(5);
         mate_num = (char *)valid_mates[selected_index];
         printf("ランダムに手数を選択しました。頑張って！\n");
-    }
-
-    if (random_mode && rows_mode) {
-        fprintf(stderr, "エラー: ランダム指定（-r）のときは行指定（-rows）は使用できません。\n");
-        return 1;
     }
 
     if (mate_num == NULL) {
@@ -303,31 +356,36 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    char filename[FILENAME_SIZE];
-    if (sprintf_s(filename, sizeof(filename), "..\\mate3_5_7_9_11\\mate%s.sfen", mate_num) < 0) {
-        fprintf(stderr, "エラー: ファイル名の生成に失敗しました\n");
+    char filename[MAX_PATH];
+    if (!resolve_input_path(mate_num, filename, sizeof(filename))) {
+        fprintf(stderr,
+                "エラー: データファイル mate%s.sfen が見つかりません（mate3_5_7_9_11 フォルダを確認してください）。\n",
+                mate_num);
         return 1;
     }
 
-    FILE *file = NULL;
-    if (fopen_s(&file, filename, "r") != 0 || !file) {
-        fprintf(stderr, "エラー: ファイル '%s' を開けません\n", filename);
-        return 1;
-    }
-
+    char         selected_lines[MAX_EXTRACT_COUNT][LINE_BUFFER_SIZE] = { 0 };
+    unsigned int selected_line_nums[MAX_EXTRACT_COUNT] = { 0 };
     char         current_line[LINE_BUFFER_SIZE];
     unsigned int line_count = 0;
-    while (fgets(current_line, sizeof(current_line), file)) {
-        line_count++;
-    }
-    fclose(file);
-
-    if (line_count == 0) {
-        fprintf(stderr, "エラー: ファイル '%s' が空です。\n", filename);
-        return 1;
-    }
+    FILE        *file = NULL;
 
     if (rows_mode) {
+        // 行指定モード：総行数を数えてから対象行を抽出（2パス）
+        if (fopen_s(&file, filename, "r") != 0 || !file) {
+            fprintf(stderr, "エラー: ファイル '%s' を開けません\n", filename);
+            return 1;
+        }
+        while (fgets(current_line, sizeof(current_line), file)) {
+            line_count++;
+        }
+        fclose(file);
+
+        if (line_count == 0) {
+            fprintf(stderr, "エラー: ファイル '%s' が空です。\n", filename);
+            return 1;
+        }
+
         if (!parse_rows_argument(rows_arg, line_count, parsed_rows, &parsed_row_count)) {
             fprintf(stderr,
                     "エラー: -rows は 行番号/範囲 を指定してください（例: 1-10, 5-, -20, 3,8-12）。最大50行。\n");
@@ -343,52 +401,78 @@ int main(int argc, char *argv[]) {
         for (int i = 0; i < target_count; i++) {
             target_rows[i] = parsed_rows[i];
         }
-    } else {
-        int generated = 0;
-        while (generated < target_count) {
-            unsigned int candidate = rand32_safe(line_count) + 1;
-            if (!contains_row(target_rows, generated, candidate)) {
-                target_rows[generated] = candidate;
-                generated++;
-            }
+
+        if (launch_shogihome && target_count != 1) {
+            fprintf(stderr, "エラー: -o オプションは 1局面抽出時のみ指定できます。\n");
+            return 1;
         }
-    }
 
-    if (launch_shogihome && target_count != 1) {
-        fprintf(stderr, "エラー: -o オプションは 1局面抽出時のみ指定できます。\n");
-        return 1;
-    }
+        if (fopen_s(&file, filename, "r") != 0 || !file) {
+            fprintf(stderr, "エラー: ファイル '%s' を再度開けません\n", filename);
+            return 1;
+        }
 
-    if (fopen_s(&file, filename, "r") != 0 || !file) {
-        fprintf(stderr, "エラー: ファイル '%s' を再度開けません\n", filename);
-        return 1;
-    }
-
-    char         selected_lines[MAX_EXTRACT_COUNT][LINE_BUFFER_SIZE] = { 0 };
-    unsigned int selected_line_nums[MAX_EXTRACT_COUNT] = { 0 };
-    int          found_count = 0;
-    unsigned int current_line_num = 0;
-
-    while (fgets(current_line, sizeof(current_line), file)) {
-        current_line_num++;
-        for (int i = 0; i < target_count; i++) {
-            if (target_rows[i] == current_line_num && selected_line_nums[i] == 0) {
-                strcpy_s(selected_lines[i], sizeof(selected_lines[i]), current_line);
-                selected_line_nums[i] = current_line_num;
-                found_count++;
+        int          found_count = 0;
+        unsigned int current_line_num = 0;
+        while (fgets(current_line, sizeof(current_line), file)) {
+            current_line_num++;
+            for (int i = 0; i < target_count; i++) {
+                if (target_rows[i] == current_line_num && selected_line_nums[i] == 0) {
+                    strcpy_s(selected_lines[i], sizeof(selected_lines[i]), current_line);
+                    selected_line_nums[i] = current_line_num;
+                    found_count++;
+                    break;
+                }
+            }
+            if (found_count == target_count) {
                 break;
             }
         }
+        fclose(file);
 
-        if (found_count == target_count) {
-            break;
+        if (found_count != target_count) {
+            fprintf(stderr, "エラー: 指定された行の抽出に失敗しました。\n");
+            return 1;
         }
-    }
-    fclose(file);
+    } else {
+        // ランダム抽出：リザーバーサンプリングで1パス処理（総行数も同時に取得）
+        if (launch_shogihome && target_count != 1) {
+            fprintf(stderr, "エラー: -o オプションは 1局面抽出時のみ指定できます。\n");
+            return 1;
+        }
 
-    if (found_count != target_count) {
-        fprintf(stderr, "エラー: 指定された行の抽出に失敗しました。\n");
-        return 1;
+        if (fopen_s(&file, filename, "r") != 0 || !file) {
+            fprintf(stderr, "エラー: ファイル '%s' を開けません\n", filename);
+            return 1;
+        }
+        while (fgets(current_line, sizeof(current_line), file)) {
+            line_count++;
+            if ((int)line_count <= target_count) {
+                int idx = (int)line_count - 1;
+                strcpy_s(selected_lines[idx], sizeof(selected_lines[idx]), current_line);
+                selected_line_nums[idx] = line_count;
+            } else {
+                // [0, line_count-1] の一様乱数。target_count 未満なら置換する
+                unsigned int j = rand32_safe(line_count);
+                if ((int)j < target_count) {
+                    strcpy_s(selected_lines[j], sizeof(selected_lines[j]), current_line);
+                    selected_line_nums[j] = line_count;
+                }
+            }
+        }
+        fclose(file);
+
+        if (line_count == 0) {
+            fprintf(stderr, "エラー: ファイル '%s' が空です。\n", filename);
+            return 1;
+        }
+        if ((int)line_count < target_count) {
+            fprintf(stderr,
+                    "エラー: 行数(%u)が抽出数(%d)より少ないため抽出できません。\n",
+                    line_count,
+                    target_count);
+            return 1;
+        }
     }
 
     for (int i = 0; i < target_count; i++) {

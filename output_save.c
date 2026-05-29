@@ -2,8 +2,8 @@
  * output_save.c
  * 出力保存・ShogiHome起動モジュール / Output save and ShogiHome launch module
  *
- * 所属 / Affiliation : 國學院大學 将棋部 (Kokugakuin University Shogi Club)
  * 作成日 / Created on: 2026-03-03 火曜日
+ * 更新日 / Updated on: 2026-05-29 金曜日
  */
 
 #include "output_save.h"
@@ -12,10 +12,34 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+#include <tlhelp32.h>
 
 #define FILENAME_SIZE 256
 #define DIR_NAME_SIZE 64
 #define COMMAND_BUFFER_SIZE 2048
+
+// 指定した実行ファイルが起動中かどうかを調べる
+static int is_process_running(const wchar_t *exe_name) {
+    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snapshot == INVALID_HANDLE_VALUE) {
+        return 0;
+    }
+
+    PROCESSENTRY32W entry;
+    entry.dwSize = sizeof(entry);
+    int found = 0;
+    if (Process32FirstW(snapshot, &entry)) {
+        do {
+            if (_wcsicmp(entry.szExeFile, exe_name) == 0) {
+                found = 1;
+                break;
+            }
+        } while (Process32NextW(snapshot, &entry));
+    }
+
+    CloseHandle(snapshot);
+    return found;
+}
 
 static int is_valid_mate_num(const char *mate_num) {
     const char *valid_mates[] = { "3", "5", "7", "9", "11", NULL };
@@ -120,7 +144,10 @@ int save_extracted_files(const char *mate_num,
             strcpy_s(shogihome_path, sizeof(shogihome_path), "ShogiHome.exe");
         }
 
-        system("taskkill /F /IM ShogiHome.exe >nul 2>&1");
+        // 起動中の場合のみ既存プロセスを終了する
+        if (is_process_running(L"ShogiHome.exe")) {
+            system("taskkill /F /IM ShogiHome.exe >nul 2>&1");
+        }
 
         char cmd[COMMAND_BUFFER_SIZE];
         if (sprintf_s(cmd, sizeof(cmd), "start \"\" \"%s\" \"%s\"", shogihome_path, full_path) < 0) {
