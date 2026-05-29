@@ -88,5 +88,6 @@
     </None>
     <None Include="指示書.md" />
     <None Include="簡単な使い方.md" />
+    <None Include="log.md" />
   </ItemGroup>
 </Project>
